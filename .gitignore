@@ -1,0 +1,10 @@
+# Ignore local compiled artifact objects and directories
+build/
+*.elf
+*.hex
+*.o
+
+# Ignore local editor workspaces and caching structures
+.vs/
+.history/
+.DS_Store
