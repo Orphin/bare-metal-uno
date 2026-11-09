@@ -26,10 +26,20 @@ INC_DIR  = include
 BUILD_DIR = build
 
 # Automatically find all C++ source files inside the src directory
-SRCS     = $(wildcard $(SRC_DIR)/*.cpp)
+SRCS = $(wildcard $(SRC_DIR)/*.cpp) \
+       $(wildcard $(SRC_DIR)/devices/*.cpp)
 OBJS     = $(patsubst $(SRC_DIR)/%.cpp, $(BUILD_DIR)/%.o, $(SRCS))
 
 TARGET   = $(BUILD_DIR)/firmware
+
+# Native Windows unit testing
+HOST_CXX = g++
+HOST_CXXFLAGS = -std=c++17 -Wall -Wextra -Iinclude
+
+TEST_TARGET = $(BUILD_DIR)/tests/test_motor_watchdog.exe
+
+TEST_SRCS = tests/test_motor_watchdog.cpp \
+            src/devices/motor_watchdog.cpp
 
 # --- Execution Targets ---
 
@@ -48,8 +58,12 @@ $(TARGET).elf: $(OBJS)
 
 # 3. Pattern rule to transform distinct .cpp files into object modules
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.cpp
-	@if not exist $(BUILD_DIR) mkdir $(BUILD_DIR)
+	@if not exist "$(subst /,\,$(@D))" mkdir "$(subst /,\,$(@D))"
 	$(CXX) $(CXXFLAGS) -c -o $@ $<
+
+$(TEST_TARGET): $(TEST_SRCS)
+	@if not exist "build\tests" mkdir "build\tests"
+	$(HOST_CXX) $(HOST_CXXFLAGS) $(TEST_SRCS) -o $@
 
 # Upload the hex file directly onto the microcontroller chip over your serial port
 flash: $(TARGET).hex
@@ -60,4 +74,8 @@ clean:
 	@if exist $(BUILD_DIR) rmdir /s /q $(BUILD_DIR)
 	@echo "Build directories cleaned."
 
-.PHONY: all flash clean
+test: $(TEST_TARGET)
+	./$(TEST_TARGET)
+	@echo Watchdog tests passed.
+
+.PHONY: all flash clean test
