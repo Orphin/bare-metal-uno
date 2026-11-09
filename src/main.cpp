@@ -7,14 +7,9 @@
 
 void init()
 {
-
-   DDRD |= (1 << PD7); // Set PD7 as output
-
-   DDRB |= (1 << PB0); // Set PB0 as output
-
-   PORTD |= (1 << PD7); // Set PD7 HIGH
-
-   PORTB &= ~(1 << PB0); // Set PB0 LOW
+   // Set the direction of the pin connected to the LED to output
+  gpio_set_output(GpioPort::B, PB5);
+   
 }
 
 void loop()
@@ -26,12 +21,9 @@ void loop()
    while (1)
    {
 
-      /*
-         - _delay_ms() is an inline assembly spin-loop from util/delay.h.
-         - It uses F_CPU to calculate the exact number of assembly NOP
-           (No-Operation) cycles needed to wait for 500 milliseconds.
-      */
-      _delay_ms(500);
+      gpio_toggle(GpioPort::B, PB5);
+      
+      _delay_ms(2000);
    }
 }
 
