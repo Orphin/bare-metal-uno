@@ -1,8 +1,7 @@
-#define F_CPU 16000000UL // Tell the delay header we are running at 16MHz
+// #define F_CPU 16000000UL // Tell the delay header we are running at 16MHz
 
 #include <avr/io.h>
 #include <avr/interrupt.h>
-#include <util/delay.h>
 
 #include "gpio.h"
 #include "timer1.h"
