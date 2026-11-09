@@ -5,14 +5,14 @@
 
 enum class GpioPort : uint8_t {
     B = 0,
-    C = 1,
-    D = 2
+    C,
+    D
 };
 
 enum class GpioStatus : uint8_t {
     Ok = 0,
-    InvalidPort = 1,
-    InvalidPin = 2
+    InvalidPort,
+    InvalidPin
 };
 
 // Add implementation for gpio_init() function
