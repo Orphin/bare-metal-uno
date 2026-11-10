@@ -21,7 +21,7 @@ public:
     MotorWatchdog(uint32_t timeout_ms);
 
     void on_valid_command(uint32_t current_ms);
-    
+
     void update(uint32_t current_ms);
 
     bool is_command_valid() const;

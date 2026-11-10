@@ -11,7 +11,8 @@ ISR(TIMER1_COMPA_vect)
     elapsed_ms++;
 }
 
-void timer1_init() {
+void timer1_init()
+{
 
     TCCR1A = 0x00; // Clear Timer/Counter Control Register A
 
@@ -20,7 +21,7 @@ void timer1_init() {
     TCCR1B |= (1 << WGM12); // Set CTC mode (Clear Timer on Compare Match)
 
     // OCR1A = 16MHZ / 64 (prescaler) / 1000 (1ms) - 1 = 249
-    OCR1A = 249; // Set Output Compare Register A for 1ms at 16MHz with prescaler 64 
+    OCR1A = 249; // Set Output Compare Register A for 1ms at 16MHz with prescaler 64
 
     TCNT1 = 0x00; // Clear Timer/Counter Register
 
@@ -33,7 +34,8 @@ void timer1_init() {
     TCCR1B |= (1 << CS11) | (1 << CS10); // Set prescaler to 64
 }
 
-uint32_t timer1_millis() {
+uint32_t timer1_millis()
+{
 
     uint32_t ms_snapshot;
 
