@@ -2,20 +2,7 @@
 #define GPIO_H
 
 #include <stdint.h>
-
-enum class GpioPort : uint8_t
-{
-    B = 0,
-    C,
-    D
-};
-
-enum class GpioStatus : uint8_t
-{
-    Ok = 0,
-    InvalidPort,
-    InvalidPin
-};
+#include "gpio_types.h"
 
 // Add implementation for gpio_init() function
 void gpio_init();

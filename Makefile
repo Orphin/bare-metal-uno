@@ -27,7 +27,8 @@ BUILD_DIR = build
 
 # Automatically find all C++ source files inside the src directory
 SRCS = $(wildcard $(SRC_DIR)/*.cpp) \
-       $(wildcard $(SRC_DIR)/devices/*.cpp)
+       $(wildcard $(SRC_DIR)/devices/*.cpp) \
+	   $(wildcard $(SRC_DIR)/drivers/*.cpp)
 OBJS     = $(patsubst $(SRC_DIR)/%.cpp, $(BUILD_DIR)/%.o, $(SRCS))
 
 TARGET   = $(BUILD_DIR)/firmware
