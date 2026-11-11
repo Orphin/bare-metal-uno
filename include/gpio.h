@@ -4,8 +4,6 @@
 #include <stdint.h>
 #include "gpio_types.h"
 
-// Add implementation for gpio_init() function
-void gpio_init();
 
 GpioStatus gpio_set_high(GpioPort port, uint8_t pin);
 

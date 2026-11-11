@@ -19,6 +19,9 @@ enum class GpioStatus : uint8_t
 
 // Refactor into new directory structure for better organization
 // Possibly a gpio types header file for better organization
+
+// PwmChannel::A corresponds to OC0A / Arduino D6.
+// PwmChannel::B corresponds to OC0B / Arduino D5.
 enum class PwmChannel : uint8_t {
     A,
     B

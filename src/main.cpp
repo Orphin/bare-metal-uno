@@ -4,15 +4,21 @@
 #include <avr/interrupt.h>
 
 #include "gpio.h"
+#include "pwm.h"
 #include "timer1.h"
+
 #include "devices/motor_watchdog.h"
+
+#include "drivers/l289n.h"
 
 void hardware_init()
 {
-   // Set the direction of the pin connected to the LED to output
-   gpio_set_output(GpioPort::B, PB5);
+   pwm_init(); // Initialize PWM functionality
 
    timer1_init(); // Initialize Timer1 for millis() functionality
+
+   // Set the direction of the pin connected to the LED to output
+   gpio_set_output(GpioPort::B, PB5);
 
    sei(); // Enable global interrupts
           /*
@@ -35,6 +41,11 @@ void loop()
    // Start the watchdog with a valid command
    motor_watchdog.on_valid_command(timer1_millis());
 
+   L298NDriver left_motor_driver(PwmChannel::B, {GpioPort::D, PD7}, {GpioPort::B, PB0});
+   L298NDriver right_motor_driver(PwmChannel::A, {GpioPort::B, PB1}, {GpioPort::B, PB2});
+
+   left_motor_driver.init();
+   right_motor_driver.init();
    while (1)
    {
       current_ms = timer1_millis();

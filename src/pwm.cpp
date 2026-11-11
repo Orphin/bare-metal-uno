@@ -26,8 +26,15 @@ void pwm_set_duty_cycle(PwmChannel channel, uint8_t duty)
     if (duty == 0)
     {
         pwm_disable(channel);
-        OCR0A = 0x00; // Set Output Compare Register A to 0 (for PD6)
-        OCR0B = 0x00; // Set Output Compare Register B to 0 (for PD5)
+        switch (channel)
+        {
+            case PwmChannel::A:
+                OCR0A = 0x00; // Set Output Compare Register A to 0 (for PD6)
+                break;
+            case PwmChannel::B:
+                OCR0B = 0x00; // Set Output Compare Register B to 0 (for PD5)
+                break;
+        }
         return;
     }
     switch (channel)
