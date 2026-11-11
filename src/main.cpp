@@ -1,11 +1,10 @@
-// #define F_CPU 16000000UL // Tell the delay header we are running at 16MHz
-
 #include <avr/io.h>
 #include <avr/interrupt.h>
 
 #include "hal/gpio.h"
 #include "hal/pwm.h"
 #include "hal/timer1.h"
+#include "hal/uart.h"
 
 #include "devices/motor_watchdog.h"
 
@@ -17,6 +16,9 @@ void hardware_init()
 
    timer1_init(); // Initialize Timer1 for millis() functionality
 
+   uart_init(9600); // Initialize UART with a baud rate of 9600
+
+   uart_write_byte('A'); // Send a test byte over UART to verify initialization
    // Set the direction of the pin connected to the LED to output
    gpio_set_output(GpioPort::B, PB5);
 
