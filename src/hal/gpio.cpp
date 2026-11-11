@@ -1,4 +1,4 @@
-#include "gpio.h"
+#include "hal/gpio.h"
 
 #include <avr/io.h>
 

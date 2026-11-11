@@ -4,7 +4,7 @@
 #include <avr/io.h>
 
 #include <stdint.h>
-#include "gpio_types.h"
+#include "hal/gpio_types.h"
 
 void pwm_init();
 

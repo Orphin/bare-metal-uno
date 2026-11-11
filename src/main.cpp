@@ -3,9 +3,9 @@
 #include <avr/io.h>
 #include <avr/interrupt.h>
 
-#include "gpio.h"
-#include "pwm.h"
-#include "timer1.h"
+#include "hal/gpio.h"
+#include "hal/pwm.h"
+#include "hal/timer1.h"
 
 #include "devices/motor_watchdog.h"
 
@@ -38,8 +38,8 @@ void loop()
 
    MotorWatchdog motor_watchdog(250);
 
-   // Start the watchdog with a valid command
-   motor_watchdog.on_valid_command(timer1_millis());
+   // Example to start the watchdog with a valid command
+   // motor_watchdog.on_valid_command(timer1_millis());
 
    L298NDriver left_motor_driver(PwmChannel::B, {GpioPort::D, PD7}, {GpioPort::B, PB0});
    L298NDriver right_motor_driver(PwmChannel::A, {GpioPort::B, PB1}, {GpioPort::B, PB2});
@@ -67,6 +67,8 @@ void loop()
       }
       else
       {
+         left_motor_driver.coast();
+         right_motor_driver.coast();
          gpio_set_low(GpioPort::B, PB5);
       }
    }

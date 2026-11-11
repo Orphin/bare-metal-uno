@@ -3,9 +3,9 @@
 
 #include <stdint.h>
 
-#include "gpio.h"
-#include "gpio_types.h"
-#include "pwm.h"
+#include "hal/gpio.h"
+#include "hal/gpio_types.h"
+#include "hal/pwm.h"
 
 class L298NDriver
 {

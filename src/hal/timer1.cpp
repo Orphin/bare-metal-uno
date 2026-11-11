@@ -1,4 +1,4 @@
-#include "timer1.h"
+#include "hal/timer1.h"
 
 #include <avr/io.h>
 #include <avr/interrupt.h>
