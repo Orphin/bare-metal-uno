@@ -2,8 +2,9 @@
 
 #include "protocol/motor_protocol.h"
 
-MotorReceiver::MotorReceiver() : rx_buffer{}, rx_count(0) {}
-
+MotorReceiver::MotorReceiver()
+    : rx_buffer{}, rx_count(0), last_byte_ms(0){}
+    
 bool MotorReceiver::process_byte(uint8_t byte, uint32_t now_ms, MotorCommand_t &command)
 {
     if (rx_count == 0 && byte != 0xAA)

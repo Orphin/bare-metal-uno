@@ -13,7 +13,6 @@ void uart_init(uint32_t baud_rate)
         baud_rate = 9600; // Default to 9600 if invalid
     }
 
-
     // Calculate the UBRR (USART Baud Rate Register) value
     uint16_t ubrr_value = (F_CPU / (16UL * baud_rate)) - 1;
 
