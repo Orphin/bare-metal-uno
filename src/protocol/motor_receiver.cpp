@@ -4,14 +4,17 @@
 
 MotorReceiver::MotorReceiver()
     : rx_buffer{}, rx_count(0), last_byte_ms(0){}
-    
+
 bool MotorReceiver::process_byte(uint8_t byte, uint32_t now_ms, MotorCommand_t &command)
 {
+    update(now_ms); // Check for inter-byte timeout
+
     if (rx_count == 0 && byte != 0xAA)
     {
         return false;
     }
 
+    last_byte_ms = now_ms;
     rx_buffer[rx_count++] = byte;
 
     if (rx_count == sizeof(MotorCommand_t))
@@ -37,10 +40,19 @@ bool MotorReceiver::process_byte(uint8_t byte, uint32_t now_ms, MotorCommand_t &
 void MotorReceiver::update(uint32_t now_ms)
 {
     // TODO: Check whether a partial packet exists.
+    if (rx_count == 0)
+    {
+        return; // No partial packet to check
+    }
 
-    // TODO: Calculate elapsed time since the last byte.
+     // TODO: Calculate elapsed time since the last byte.
+    uint32_t elapsed = now_ms - last_byte_ms;
 
-    // TODO: Reset rx_count if the timeout has expired.
+
+    if (elapsed >= INTER_BYTE_TIMEOUT_MS)
+    {
+        rx_count = 0; // Reset the buffer if timeout exceeded
+    }
 }
 
 bool validate_motor_command(const MotorCommand_t& cmd) {
