@@ -18,7 +18,7 @@ void hardware_init()
 
    uart_init(9600); // Initialize UART with a baud rate of 9600
 
-   uart_write_byte('A'); // Send a test byte over UART to verify initialization
+   uart_write_byte('K'); // Send a test byte over UART to verify initialization
    // Set the direction of the pin connected to the LED to output
    gpio_set_output(GpioPort::B, PB5);
 
@@ -48,20 +48,19 @@ void loop()
 
    left_motor_driver.init();
    right_motor_driver.init();
+
+   uint8_t received_byte = 0;
+
    while (1)
    {
       current_ms = timer1_millis();
 
-      motor_watchdog.update(current_ms);
-
-      /*
-      if (current_ms - previous_ms >= 500)
+      if (uart_try_read_byte(&received_byte))
       {
-         previous_ms = current_ms;
-         // Do something every second
-         gpio_toggle(GpioPort::B, PB5); // Toggle the LED
+         uart_write_byte(received_byte);
       }
-      */
+
+      motor_watchdog.update(current_ms);
 
       if (motor_watchdog.is_command_valid())
       {
@@ -71,6 +70,7 @@ void loop()
       {
          left_motor_driver.coast();
          right_motor_driver.coast();
+
          gpio_set_low(GpioPort::B, PB5);
       }
    }

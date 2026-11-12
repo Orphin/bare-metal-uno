@@ -10,4 +10,8 @@ void uart_init(uint32_t baud_rate);
 
 void uart_write_byte(uint8_t data);
 
+uint8_t uart_read_byte();
+
+bool uart_try_read_byte(uint8_t* received_byte);
+
 #endif // UART_H

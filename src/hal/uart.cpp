@@ -36,3 +36,33 @@ void uart_write_byte(uint8_t data)
 
     UDR0 = data; // Write the byte
 }
+
+
+// Function to read a byte from UART (blocking)
+uint8_t uart_read_byte()
+{
+    while (!(UCSR0A & (1 << RXC0)))
+    {
+        // Wait until data is received
+    }
+
+    return UDR0; // Read the received byte
+}
+
+// Function to try reading a byte from UART (non-blocking)
+bool uart_try_read_byte(uint8_t* received_byte)
+{
+    if (received_byte == nullptr)
+    {
+        return false; // Invalid pointer
+    }
+    if (UCSR0A & (1 << RXC0))
+    {
+        *received_byte = UDR0;  // Read the received byte
+        return true;            // Data was available
+    }
+    else
+    {
+        return false; // No data available
+    }
+}
