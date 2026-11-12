@@ -1,4 +1,5 @@
 #include "devices/motor_watchdog.h"
+#include "protocol/motor_packet.h"
 
 #include <assert.h>
 

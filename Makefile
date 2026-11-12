@@ -39,10 +39,9 @@ TARGET   = $(BUILD_DIR)/firmware
 HOST_CXX = g++
 HOST_CXXFLAGS = -std=c++17 -Wall -Wextra -Iinclude
 
-TEST_TARGET = $(BUILD_DIR)/tests/test_motor_watchdog.exe
-
-TEST_SRCS = tests/test_motor_watchdog.cpp \
-            src/devices/motor_watchdog.cpp
+WATCHDOG_TEST = $(BUILD_DIR)/tests/test_motor_watchdog.exe
+PACKET_TEST   = $(BUILD_DIR)/tests/test_motor_packet.exe
+RECEIVER_TEST = $(BUILD_DIR)/tests/test_motor_receiver.exe
 
 # --- Execution Targets ---
 
@@ -64,9 +63,19 @@ $(BUILD_DIR)/%.o: $(SRC_DIR)/%.cpp
 	@if not exist "$(subst /,\,$(@D))" mkdir "$(subst /,\,$(@D))"
 	$(CXX) $(CXXFLAGS) -c -o $@ $<
 
-$(TEST_TARGET): $(TEST_SRCS)
+$(WATCHDOG_TEST): tests/test_motor_watchdog.cpp src/devices/motor_watchdog.cpp
 	@if not exist "build\tests" mkdir "build\tests"
-	$(HOST_CXX) $(HOST_CXXFLAGS) $(TEST_SRCS) -o $@
+	$(HOST_CXX) $(HOST_CXXFLAGS) $^ -o $@
+
+$(PACKET_TEST): tests/test_motor_packet.cpp src/protocol/motor_packet.cpp
+	@if not exist "build\tests" mkdir "build\tests"
+	$(HOST_CXX) $(HOST_CXXFLAGS) $^ -o $@
+
+$(RECEIVER_TEST): tests/test_motor_receiver.cpp \
+                  src/protocol/motor_receiver.cpp \
+                  src/protocol/motor_packet.cpp
+	@if not exist "build\tests" mkdir "build\tests"
+	$(HOST_CXX) $(HOST_CXXFLAGS) $^ -o $@
 
 # Upload the hex file directly onto the microcontroller chip over your serial port
 flash: $(TARGET).hex
@@ -77,8 +86,11 @@ clean:
 	@if exist $(BUILD_DIR) rmdir /s /q $(BUILD_DIR)
 	@echo "Build directories cleaned."
 
-test: $(TEST_TARGET)
-	./$(TEST_TARGET)
-	@echo Watchdog tests passed.
+test: $(WATCHDOG_TEST) $(PACKET_TEST) $(RECEIVER_TEST)
+	./$(WATCHDOG_TEST)
+	./$(PACKET_TEST)
+	./$(RECEIVER_TEST)
+	@echo All unit tests passed.
+
 
 .PHONY: all flash clean test
