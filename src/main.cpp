@@ -44,8 +44,8 @@ void loop()
 
    uint32_t current_ms = timer1_millis();
 
-   L298NDriver left_motor_driver(PwmChannel::B, {GpioPort::D, PD7}, {GpioPort::B, PB0});
-   L298NDriver right_motor_driver(PwmChannel::A, {GpioPort::B, PB1}, {GpioPort::B, PB2});
+   L298NDriver right_motor_driver(PwmChannel::B, {GpioPort::D, PD7}, {GpioPort::B, PB0});
+   L298NDriver left_motor_driver(PwmChannel::A, {GpioPort::B, PB1}, {GpioPort::B, PB2});
 
    left_motor_driver.init();
    right_motor_driver.init();
