@@ -7,6 +7,8 @@
 #include "hal/gpio_types.h"
 #include "hal/pwm.h"
 
+#define L298N_MAX_POWER 255
+
 class L298NDriver
 {
     public :

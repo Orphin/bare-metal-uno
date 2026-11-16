@@ -12,7 +12,6 @@
 #include "protocol/motor_receiver.h"
 #include "protocol/motor_packet.h"
 
-
 void hardware_init()
 {
    pwm_init(); // Initialize PWM functionality
@@ -39,7 +38,6 @@ void hardware_init()
 
 void loop()
 {
-
    MotorWatchdog motor_watchdog(250);
    MotorReceiver motor_receiver;
    MotorCommand_t command{};
@@ -60,19 +58,18 @@ void loop()
    while (1)
    {
       current_ms = timer1_millis();
+      motor_receiver.update(current_ms); // Check for inter-byte timeout
 
-      while(uart_try_read_byte(&received_byte))
+      while (uart_try_read_byte(&received_byte))
       {
          current_ms = timer1_millis();
 
-         if(motor_receiver.process_byte(received_byte, current_ms, command))
+         if (motor_receiver.process_byte(received_byte, current_ms, command))
          {
             motor_watchdog.on_valid_command(current_ms);
 
-            // Set motor speeds based on the received command
-            
-            // left_motor_driver.set_power(command.left_speed);
-            // right_motor_driver.set_power(command.right_speed);
+            left_motor_driver.set_power(command.left_speed);
+            right_motor_driver.set_power(command.right_speed);
          }
       }
 
@@ -85,8 +82,8 @@ void loop()
       }
       else
       {
-         // left_motor_driver.coast();
-         // right_motor_driver.coast();
+         left_motor_driver.coast();
+         right_motor_driver.coast();
 
          gpio_set_low(GpioPort::B, PB5);
       }

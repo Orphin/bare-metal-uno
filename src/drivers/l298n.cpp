@@ -19,7 +19,7 @@ void L298NDriver::init()
 void L298NDriver::set_power(int16_t power)
 {
     // Clamp power to range -255 to 255
-    power = (power < -255) ? -255 : (power > 255) ? 255 : power;
+    power = (power < -L298N_MAX_POWER) ? -L298N_MAX_POWER : (power > L298N_MAX_POWER) ? L298N_MAX_POWER : power;
     
     if (power == 0)
     {
@@ -55,6 +55,6 @@ void L298NDriver::brake()
     gpio_set_high(m_in1.port, m_in1.pin);
     gpio_set_high(m_in2.port, m_in2.pin);
     // 0xFF corresponds to 100% duty cycle (255/255)
-    pwm_set_duty_cycle(m_enable, 255);
+    pwm_set_duty_cycle(m_enable, L298N_MAX_POWER);
     pwm_enable(m_enable);
 }

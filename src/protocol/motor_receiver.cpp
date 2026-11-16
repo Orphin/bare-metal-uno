@@ -45,7 +45,6 @@ void MotorReceiver::update(uint32_t now_ms)
         return; // No partial packet to check
     }
 
-    // TODO: Calculate elapsed time since the last byte.
     uint32_t elapsed = now_ms - last_byte_ms;
 
     if (elapsed >= INTER_BYTE_TIMEOUT_MS)
